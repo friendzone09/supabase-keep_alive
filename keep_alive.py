@@ -1,5 +1,6 @@
 import requests
 import os
+import time
 from dotenv import load_dotenv
 from datetime import datetime
 
@@ -28,4 +29,7 @@ def keep_alive():
             log.write(f"{timestamp} - Error {response.status_code}: {response.text}\n")
 
 if __name__ == "__main__":
-    keep_alive()   
+
+    while True:
+        keep_alive()
+        time.sleep(60)
